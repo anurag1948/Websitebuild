@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wayfound — Guidance for Body, Mind, Heart, Spirit & Abundance</title>
+<meta name="description" content="Wayfound connects you with real guides through live sessions, 1:1 sessions, and daily practices across five pillars of life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F2A22;
+    --paper:#F1EEE3;
+    --paper-2:#E8E3D3;
+    --panel:#FDFCF6;
+    --muted:#6B6A5C;
+    --line:rgba(31,42,34,0.14);
+    --brass:#C4872F;
+    --rose:#B5657A;
+
+    --body-c:#B5573C;
+    --mind-c:#4F7996;
+    --heart-c:#A65C72;
+    --spirit-c:#B98A2E;
+    --abundance-c:#5C7A4E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper);color:var(--ink);font-family:'Sora',sans-serif;line-height:1.6;overflow-x:hidden;}
+  h1,h2,h3,h4{font-family:'Newsreader',serif;font-weight:500;letter-spacing:-0.01em;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+  @media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}
+
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(241,238,227,0.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  nav{max-width:1180px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Newsreader',serif;font-style:italic;font-weight:500;font-size:1.5rem;}
+  .logo em{color:var(--brass);font-style:italic;}
+  .nav-links{display:flex;gap:30px;align-items:center;}
+  .nav-links a{font-size:0.9rem;color:var(--muted);transition:color 0.2s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{background:var(--ink);color:var(--paper) !important;padding:9px 20px;border-radius:100px;font-weight:600;font-size:0.85rem;}
+  .menu-btn{display:none;background:none;border:none;color:var(--ink);font-size:1.5rem;cursor:pointer;}
+  @media (max-width:900px){
+    .nav-links{position:fixed;top:64px;left:0;right:0;bottom:0;background:var(--paper);flex-direction:column;padding:40px 28px;gap:22px;transform:translateX(100%);transition:transform 0.3s ease;}
+    .nav-links.open{transform:translateX(0);}
+    .nav-links a{font-size:1.15rem;}
+    .menu-btn{display:block;}
+  }
+
+  /* HERO */
+  .hero{padding:150px 0 90px;background:radial-gradient(ellipse 800px 420px at 80% -5%, rgba(196,135,47,0.14), transparent 60%);}
+  .hero-inner{max-width:720px;}
+  .hero h1{font-size:clamp(2.3rem,5vw,3.5rem);line-height:1.1;margin:18px 0 22px;}
+  .hero h1 em{color:var(--brass);font-style:italic;}
+  .hero p.lead{font-size:1.1rem;color:var(--muted);max-width:520px;margin-bottom:30px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{background:var(--ink);color:var(--paper);padding:14px 28px;border-radius:100px;font-weight:600;font-size:0.94rem;display:inline-block;transition:transform 0.2s;border:none;cursor:pointer;font-family:inherit;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line);padding:14px 28px;border-radius:100px;font-weight:500;font-size:0.94rem;display:inline-block;transition:border-color 0.2s;}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* SECTION HEADERS */
+  .section-pad{padding:90px 0;}
+  .alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .section-head{max-width:620px;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-top:10px;}
+
+  /* CHECK-IN WIDGET (signature interactive element) */
+  .checkin-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:24px;
+    padding:44px;box-shadow:0 20px 60px -30px rgba(31,42,34,0.35);
+  }
+  .checkin-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:28px;flex-wrap:wrap;}
+  .checkin-top h3{font-size:1.5rem;max-width:420px;}
+  .checkin-progress{display:flex;gap:6px;}
+  .checkin-progress span{width:26px;height:4px;border-radius:4px;background:var(--line);}
+  .checkin-progress span.active{background:var(--brass);}
+  #checkinBody{min-height:180px;}
+  .checkin-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+  .checkin-opt{
+    text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;cursor:pointer;font-family:inherit;font-size:0.96rem;color:var(--ink);
+    transition:border-color 0.2s, transform 0.2s;
+  }
+  .checkin-opt:hover{border-color:var(--brass);transform:translateY(-2px);}
+  .checkin-result{display:flex;gap:24px;align-items:center;flex-wrap:wrap;}
+  .checkin-result .badge{
+    width:64px;height:64px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-family:'Newsreader',serif;font-style:italic;color:var(--panel);font-size:0.85rem;text-align:center;
+  }
+  .checkin-restart{margin-top:18px;font-size:0.85rem;color:var(--muted);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:inherit;}
+
+  /* PILLARS */
+  .pillar-list{display:flex;flex-direction:column;}
+  .pillar-item{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden;}
+  .pillar-head{display:flex;align-items:center;justify-content:space-between;padding:26px 28px;cursor:pointer;gap:20px;}
+  .pillar-head-left{display:flex;align-items:center;gap:20px;}
+  .pillar-swatch{width:46px;height:46px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--panel);font-family:'Newsreader',serif;font-style:italic;font-size:1.1rem;}
+  .pillar-head h3{font-size:1.4rem;}
+  .pillar-head .sub-note{color:var(--muted);font-size:0.88rem;margin-top:2px;}
+  .pillar-toggle{font-size:1.5rem;color:var(--muted);transition:transform 0.25s;flex-shrink:0;}
+  .pillar-item.open .pillar-toggle{transform:rotate(45deg);}
+  .pillar-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+  .pillar-item.open .pillar-body{max-height:320px;}
+  .pillar-body-inner{padding:0 28px 28px;display:flex;flex-wrap:wrap;gap:10px;}
+  .tag{border:1px solid var(--line);padding:9px 16px;border-radius:100px;font-size:0.85rem;color:var(--muted);background:var(--paper);}
+
+  /* PRACTICES CHIP GRID */
+  .practice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}
+  .practice-chip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;font-size:0.9rem;font-weight:500;cursor:pointer;transition:transform 0.2s, border-color 0.2s;}
+  .practice-chip:hover{transform:translateY(-3px);border-color:var(--brass);}
+
+  /* SESSIONS */
+  .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px;}
+  .filter-btn{border:1px solid var(--line);background:var(--panel);padding:10px 20px;border-radius:100px;font-family:inherit;font-size:0.86rem;cursor:pointer;color:var(--muted);transition:all 0.2s;}
+  .filter-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .session-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .session-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:opacity 0.3s, transform 0.3s;}
+  .session-card.hidden-card{display:none;}
+  .session-tag{align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;padding:5px 12px;border-radius:100px;color:var(--panel);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;}
+  .session-card h4{font-size:1.1rem;}
+  .session-guide{font-size:0.85rem;color:var(--muted);}
+  .session-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:0.83rem;border-top:1px solid var(--line);padding-top:14px;}
+  .session-price{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--ink);}
+  .reserve-btn{background:transparent;border:1px solid var(--line);color:var(--ink);padding:10px;border-radius:10px;font-size:0.87rem;cursor:pointer;font-family:inherit;transition:background 0.2s;}
+  .reserve-btn:hover{background:var(--paper);}
+  @media (max-width:900px){.session-grid{grid-template-columns:1fr;}}
+
+  /* FREE STRIP */
+  .free-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .free-card{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:24px;}
+  .free-card .eyebrow{color:var(--abundance-c);}
+  .free-card h4{font-size:1.05rem;margin:8px 0 6px;}
+  .free-card p{font-size:0.85rem;color:var(--muted);}
+  @media (max-width:900px){.free-strip{grid-template-columns:1fr;}}
+
+  /* GUIDES */
+  .guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .guide-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center;cursor:pointer;transition:transform 0.2s;}
+  .guide-card:hover{transform:translateY(-3px);}
+  .avatar{width:68px;height:68px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:'Newsreader',serif;font-size:1.2rem;color:var(--panel);font-weight:600;}
+  .guide-card h4{font-size:1.02rem;margin-bottom:4px;}
+  .guide-card .role{color:var(--muted);font-size:0.8rem;margin-bottom:8px;}
+  .stars{color:var(--brass);font-size:0.82rem;}
+  @media (max-width:900px){.guide-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* HOW / PAYMENT */
+  .how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;}
+  .how-step .eyebrow{color:var(--brass);}
+  .how-step h4{font-size:1.15rem;margin:10px 0 8px;}
+  .how-step p{color:var(--muted);font-size:0.92rem;}
+  @media (max-width:900px){.how-steps{grid-template-columns:1fr;}}
+  .pay-strip{margin-top:50px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px;color:var(--muted);font-size:0.88rem;}
+  .pill{border:1px solid var(--line);padding:6px 14px;border-radius:100px;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;}
+
+  /* TESTIMONIALS CAROUSEL */
+  .testi-wrap{max-width:680px;margin:0 auto;text-align:center;position:relative;}
+  .testi-slide{display:none;}
+  .testi-slide.active{display:block;animation:fadeIn 0.5s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .testi-slide p{font-family:'Newsreader',serif;font-style:italic;font-size:1.35rem;line-height:1.5;margin-bottom:18px;}
+  .testi-who{color:var(--muted);font-size:0.88rem;}
+  .testi-controls{display:flex;justify-content:center;gap:16px;margin-top:30px;align-items:center;}
+  .testi-controls button{background:var(--panel);border:1px solid var(--line);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem;font-family:inherit;}
+  .testi-dots{display:flex;gap:8px;}
+  .testi-dots span{width:7px;height:7px;border-radius:50%;background:var(--line);cursor:pointer;}
+  .testi-dots span.active{background:var(--brass);}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;padding:22px 0;cursor:pointer;font-weight:500;font-size:1.02rem;}
+  .faq-toggle{font-size:1.3rem;color:var(--muted);transition:transform 0.25s;}
+  .faq-item.open .faq-toggle{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease;color:var(--muted);font-size:0.94rem;}
+  .faq-item.open .faq-a{max-height:200px;padding-bottom:22px;}
+
+  /* DOWNLOAD */
+  .download{background:var(--ink);color:var(--paper);border-radius:28px;padding:64px 48px;text-align:center;}
+  .download h2{font-size:clamp(1.8rem,3.6vw,2.5rem);margin:14px 0 16px;color:var(--paper);}
+  .download .eyebrow{color:var(--brass);}
+  .download p{color:rgba(241,238,227,0.7);max-width:480px;margin:0 auto 32px;}
+  .store-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:34px;}
+  .store-btn{display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);padding:12px 22px;border-radius:12px;font-weight:600;font-size:0.9rem;}
+  .store-btn small{display:block;font-weight:400;font-size:0.68rem;opacity:0.65;}
+  .waitlist{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:440px;margin:0 auto;}
+  .waitlist input{flex:1;min-width:200px;padding:13px 18px;border-radius:100px;border:1px solid rgba(241,238,227,0.25);background:rgba(241,238,227,0.08);color:var(--paper);font-family:inherit;}
+  .waitlist input::placeholder{color:rgba(241,238,227,0.5);}
+  .waitlist button{background:var(--brass);color:var(--ink);border:none;padding:13px 24px;border-radius:100px;font-weight:600;font-family:inherit;cursor:pointer;}
+  .waitlist-note{font-size:0.78rem;color:rgba(241,238,227,0.55);margin-top:14px;}
+
+  /* FOOTER */
+  footer{padding:56px 0 40px;color:var(--muted);font-size:0.88rem;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px;}
+  .footer-grid h5{color:var(--ink);font-family:'Newsreader',serif;font-weight:500;margin-bottom:14px;font-size:0.95rem;}
+  .footer-grid ul{list-style:none;}
+  .footer-grid li{margin-bottom:10px;}
+  .footer-grid li a:hover{color:var(--ink);}
+  .tag-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;padding-top:28px;border-top:1px solid var(--line);}
+  .tag-cloud span{font-size:0.78rem;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:100px;}
+  .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:22px;font-size:0.8rem;}
+  @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;}}
+
+  /* MODAL */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(31,42,34,0.55);z-index:200;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px);}
+  .modal-overlay.active{display:flex;}
+  .modal-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;max-width:600px;max-height:80vh;overflow-y:auto;padding:36px;position:relative;}
+  .modal-box h3{margin-bottom:16px;}
+  .modal-box h4{margin:18px 0 8px;font-size:1rem;}
+  .modal-box p{color:var(--muted);font-size:0.92rem;margin-bottom:10px;}
+  .modal-close{position:absolute;top:20px;right:20px;background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;}
+  .modal-disclaimer{margin-top:20px;padding:14px 16px;border:1px dashed var(--line);border-radius:10px;font-size:0.8rem;color:var(--brass);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">Way<em>found</em></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#pillars">Pillars</a>
+      <a href="#sessions">Live Sessions</a>
+      <a href="#guides">Guides</a>
+      <a href="#practices">Practices</a>
+      <a href="#checkin" class="nav-cta">Take the Check-In</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">Five pillars, one path forward</span>
+      <h1>You don't need <em>all</em> the answers.<br>Just the next right guide.</h1>
+      <p class="lead">Wayfound connects you with real guides through live sessions, private 1:1 work, and daily practices across Body, Mind, Heart, Spirit, and Abundance.</p>
+      <div class="hero-actions">
+        <a href="#checkin" class="btn-primary">Start with a 30-second Check-In</a>
+        <a href="#pillars" class="btn-ghost">Browse the pillars</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECK-IN (signature interactive widget) -->
+  <section class="section-pad alt" id="checkin">
+    <div class="wrap">
+      <div class="checkin-card">
+        <div class="checkin-top">
+          <div>
+            <span class="eyebrow">The Check-In</span>
+            <h3>Tell us what's loudest right now, we'll point you somewhere useful.</h3>
+          </div>
+          <div class="checkin-progress" id="checkinProgress">
+            <span class="active"></span><span></span>
+          </div>
+        </div>
+        <div id="checkinBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="section-pad" id="pillars">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The five pillars</span>
+        <h2>Everything on Wayfound sits under one of these.</h2>
+      </div>
+      <div class="pillar-list" id="pillarList">
+
+        <div class="pillar-item" data-pillar="body">
+          <div class="pillar-head" onclick="togglePillar(this)">
+            <div class="pillar-head-left">
+              <div class="pillar-swatch" style="background:var(--body-c)">B</div>
+              <div><h3>Body</h3><div class="sub-note">Movement, breath, rest, and vitality</div></div>
+            </div>
+            <span class="pillar-toggle">+</span>
+          </div>
+          <div class="pillar-body"><div class="pillar-body-inner">
+            <span class="tag">Yoga & Movement</span><span class="tag">Breathwork</span><span class="tag">Face Yoga</span>
+            <span class="tag">Sound Healing</span><span class="tag">Sleep Rituals</span><span class="tag">Vitality & Anti-aging</span>
+            <span class="tag">Pain & Chronic Care</span>
+          </div></div>
+        </div>
+
+        <div class="pillar-item" data-pillar="mind">
+          <div class="pillar-head" onclick="togglePillar(this)">
+            <div class="pillar-head-left">
+              <div class="pillar-swatch" style="background:var(--mind-c)">M</div>
+              <div><h3>Mind</h3><div class="sub-note">Naming what you feel, and moving through it</div></div>
+            </div>
+            <span class="pillar-toggle">+</span>
+          </div>
+          <div class="pillar-body"><div class="pillar-body-inner">
+            <span class="tag">Anxiety Relief</span><span class="tag">Anger Release</span><span class="tag">Focus & Clarity</span>
+            <span class="tag">Journaling</span><span class="tag">Inner Child Work</span><span class="tag">Grief Support</span>
+            <span class="tag">Confidence Building</span>
+          </div></div>
+        </div>
+
+        <div class="pillar-item" data-pillar="heart">
+          <div class="pillar-head" onclick="togglePillar(this)">
+            <div class="pillar-head-left">
+              <div class="pillar-swatch" style="background:var(--heart-c)">H</div>
+              <div><h3>Heart</h3><div class="sub-note">With others, family, and yourself</div></div>
+            </div>
+            <span class="pillar-toggle">+</span>
+          </div>
+          <div class="pillar-body"><div class="pillar-body-inner">
+            <span class="tag">Couples Healing</span><span class="tag">Family Harmony</span><span class="tag">Attracting Love</span>
+            <span class="tag">Boundaries & Voice</span><span class="tag">Ancestral Patterns</span><span class="tag">Friendship & Community</span>
+            <span class="tag">Conflict Resolution</span>
+          </div></div>
+        </div>
+
+        <div class="pillar-item" data-pillar="spirit">
+          <div class="pillar-head" onclick="togglePillar(this)">
+            <div class="pillar-head-left">
+              <div class="pillar-swatch" style="background:var(--spirit-c)">S</div>
+              <div><h3>Spirit</h3><div class="sub-note">Stillness, energy, and ancient wisdom</div></div>
+            </div>
+            <span class="pillar-toggle">+</span>
+          </div>
+          <div class="pillar-body"><div class="pillar-body-inner">
+            <span class="tag">Meditation</span><span class="tag">Chakra & Energy Work</span><span class="tag">Reiki</span>
+            <span class="tag">Kundalini Practice</span><span class="tag">Chanting & Mantra</span><span class="tag">Akashic Records</span>
+            <span class="tag">Past-Life Regression</span><span class="tag">Scripture Wisdom</span>
+          </div></div>
+        </div>
+
+        <div class="pillar-item" data-pillar="abundance">
+          <div class="pillar-head" onclick="togglePillar(this)">
+            <div class="pillar-head-left">
+              <div class="pillar-swatch" style="background:var(--abundance-c)">A</div>
+              <div><h3>Abundance</h3><div class="sub-note">Money, purpose, and direction</div></div>
+            </div>
+            <span class="pillar-toggle">+</span>
+          </div>
+          <div class="pillar-body"><div class="pillar-body-inner">
+            <span class="tag">Money Mindset</span><span class="tag">Manifestation Rituals</span><span class="tag">Career Clarity</span>
+            <span class="tag">Astrology & Birth Charts</span><span class="tag">Tarot & Oracle Reading</span><span class="tag">Life Path Numerology</span>
+            <span class="tag">Goal Setting</span>
+          </div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICES -->
+  <section class="section-pad alt" id="practices">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Or start from a practice</span>
+        <h2>Sixteen modalities, taught by people who live them.</h2>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-chip">Meditation</div><div class="practice-chip">Breathwork</div>
+        <div class="practice-chip">Reiki</div><div class="practice-chip">Sound Therapy</div>
+        <div class="practice-chip">Chanting & Mantra</div><div class="practice-chip">Tarot</div>
+        <div class="practice-chip">Astrology</div><div class="practice-chip">Journaling</div>
+        <div class="practice-chip">EFT Tapping</div><div class="practice-chip">Forgiveness Ritual</div>
+        <div class="practice-chip">Energetic Release</div><div class="practice-chip">Visualisation</div>
+        <div class="practice-chip">Kundalini</div><div class="practice-chip">Face Yoga</div>
+        <div class="practice-chip">Akashic Reading</div><div class="practice-chip">Numerology</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE SESSIONS -->
+  <section class="section-pad" id="sessions">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Happening this week</span>
+        <h2>Live sessions, filtered by pillar.</h2>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="body">Body</button>
+        <button class="filter-btn" data-filter="mind">Mind</button>
+        <button class="filter-btn" data-filter="heart">Heart</button>
+        <button class="filter-btn" data-filter="spirit">Spirit</button>
+        <button class="filter-btn" data-filter="abundance">Abundance</button>
+      </div>
+      <div class="session-grid" id="sessionGrid">
+
+        <div class="session-card" data-pillar="body">
+          <span class="session-tag" style="background:var(--body-c)">Body</span>
+          <h4>Breath as Medicine</h4>
+          <div class="session-guide">Arun Bhide · Breathwork Facilitator</div>
+          <div class="session-meta"><span>Sat · 6:00 AM · 45 min</span><span class="session-price">$12</span></div>
+          <button class="reserve-btn" onclick="openModal('sample')">Reserve a seat</button>
+        </div>
+
+        <div class="session-card" data-pillar="mind">
+          <span class="session-tag" style="background:var(--mind-c)">Mind</span>
+          <h4>Releasing Anxious Thought Loops</h4>
+          <div class="session-guide">Rohan Mehta · Nervous System Coach</div>
+          <div class="session-meta"><span>Sun · 7:00 PM · 60 min</span><span class="session-price">$16</span></div>
+          <button class="reserve-btn" onclick="openModal('sample')">Reserve a seat</button>
+        </div>
+
+        <div class="session-card" data-pillar="heart">
+          <span class="session-tag" style="background:var(--heart-c)">Heart</span>
+          <h4>Speaking Truth Without Fear</h4>
+          <div class="session-guide">Priya Nandan · Communication Guide</div>
+          <div class="session-meta"><span>Tue · 6:30 PM · 60 min</span><span class="session-price">$18</span></div>
+          <button class="reserve-btn" onclick="openModal('sample')">Reserve a seat</button>
+        </div>
+
+        <div class="session-card" data-pillar="spirit">
+          <span class="session-tag" style="background:var(--spirit-c)">Spirit</span>
+          <h4>Opening the Heart Chakra</h4>
+          <div class="session-guide">Devika Rao · Energy Facilitator</div>
+          <div class="session-meta"><span>Wed · 5:30 AM · 75 min</span><span class="session-price">$20</span></div>
+          <button class="reserve-btn" onclick="openModal('sample')">Reserve a seat</button>
+        </div>
+
+        <div class="session-card" data-pillar="spirit">
+          <span class="session-tag" style="background:var(--spirit-c)">Spirit</span>
+          <h4>Akashic Records: Your Soul's Blueprint</h4>
+          <div class="session-guide">Meher Vashisht · Akashic Reader</div>
+          <div class="session-meta"><span>Fri · 11:00 AM · 90 min</span><span class="session-price">$28</span></div>
+          <button class="reserve-btn" onclick="openModal('sample')">Reserve a seat</button>
+        </div>
+
+        <div class="session-card" data-pillar="abundance">
+          <span class="session-tag" style="background:var(--abundance-c)">Abundance</span>
+          <h4>Rewiring Money Blocks</h4>
+          <div class="session-guide">Karan Oswal · Abundance Coach</div>
+          <div class="session-meta"><span>Thu · 8:00 PM · 50 min</span><span class="session-price">$15</span></div>
+          <button class="reserve-btn" onclick="openModal('sample')">Reserve a seat</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE DAILY RESET -->
+  <section class="section-pad alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">No cost, every weekday</span>
+        <h2>The Daily Reset.</h2>
+      </div>
+      <div class="free-strip">
+        <div class="free-card"><span class="eyebrow">Free · Mon–Fri</span><h4>Morning Stillness Meditation</h4><p>7:00 AM · 20 minutes to arrive in your day before it starts arriving at you.</p></div>
+        <div class="free-card"><span class="eyebrow">Free · Mon–Fri</span><h4>Midday Breath Reset</h4><p>1:00 PM · A 15-minute breathing pause to interrupt the spiral of a busy day.</p></div>
+        <div class="free-card"><span class="eyebrow">Free · Mon–Fri</span><h4>Evening Gratitude Circle</h4><p>9:00 PM · Close the day with a guided reflection before sleep.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section class="section-pad" id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Meet the guides</span>
+        <h2>Book time with someone who's done this before.</h2>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card" onclick="openGuide('arun')">
+          <div class="avatar" style="background:var(--body-c)">AB</div><h4>Arun Bhide</h4>
+          <div class="role">Breathwork Facilitator</div><div class="stars">★★★★★</div>
+        </div>
+        <div class="guide-card" onclick="openGuide('rohan')">
+          <div class="avatar" style="background:var(--mind-c)">RM</div><h4>Rohan Mehta</h4>
+          <div class="role">Nervous System Coach</div><div class="stars">★★★★★</div>
+        </div>
+        <div class="guide-card" onclick="openGuide('priya')">
+          <div class="avatar" style="background:var(--heart-c)">PN</div><h4>Priya Nandan</h4>
+          <div class="role">Communication Guide</div><div class="stars">★★★★☆</div>
+        </div>
+        <div class="guide-card" onclick="openGuide('devika')">
+          <div class="avatar" style="background:var(--spirit-c)">DR</div><h4>Devika Rao</h4>
+          <div class="role">Energy Facilitator</div><div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section-pad alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps, no guesswork.</h2>
+      </div>
+      <div class="how-steps">
+        <div class="how-step"><span class="eyebrow">Step one</span><h4>Find your pillar</h4><p>Take the Check-In or browse the five pillars directly — there's no wrong door.</p></div>
+        <div class="how-step"><span class="eyebrow">Step two</span><h4>Book a session</h4><p>Join a live group session or reserve private 1:1 time with a guide.</p></div>
+        <div class="how-step"><span class="eyebrow">Step three</span><h4>Pay securely</h4><p>Checkout is encrypted and handled by a licensed payment provider.</p></div>
+      </div>
+      <div class="pay-strip">
+        <span>Payments processed via</span>
+        <span class="pill">Stripe</span><span class="pill">Cards</span><span class="pill">UPI</span><span class="pill">Wallets</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section-pad">
+    <div class="wrap">
+      <div class="section-head" style="margin:0 auto 48px;text-align:center;">
+        <span class="eyebrow">Sample feedback</span>
+        <h2>What members say.</h2>
+      </div>
+      <div class="testi-wrap" id="testiWrap">
+        <div class="testi-slide active"><p>"I walked in overwhelmed and left with an actual plan I could follow."</p><div class="testi-who">Member · Mind pillar</div></div>
+        <div class="testi-slide"><p>"My partner and I finally have a language for the hard conversations."</p><div class="testi-who">Member · Heart pillar</div></div>
+        <div class="testi-slide"><p>"The energy work sessions gave me words for things I'd felt for years."</p><div class="testi-who">Member · Spirit pillar</div></div>
+        <div class="testi-slide"><p>"I stopped avoiding my banking app after just three sessions."</p><div class="testi-who">Member · Abundance pillar</div></div>
+        <div class="testi-slide"><p>"Waking up to a free 20-minute reset changed how my whole day goes."</p><div class="testi-who">Member · Body pillar</div></div>
+        <div class="testi-controls">
+          <button onclick="testiMove(-1)">‹</button>
+          <div class="testi-dots" id="testiDots"></div>
+          <button onclick="testiMove(1)">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-pad alt">
+    <div class="wrap" style="max-width:760px;">
+      <div class="section-head">
+        <span class="eyebrow">Questions</span>
+        <h2>Frequently asked.</h2>
+      </div>
+      <div id="faqList">
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is Wayfound?<span class="faq-toggle">+</span></div><div class="faq-a">Wayfound is a platform connecting you with real guides across five pillars of life through live sessions, private 1:1 work, and daily practices.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Who are the guides?<span class="faq-toggle">+</span></div><div class="faq-a">Independent practitioners and coaches who host sessions and offer 1:1 bookings on Wayfound. Each has a public profile with their specialty and rating.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is the Check-In?<span class="faq-toggle">+</span></div><div class="faq-a">A 30-second guided prompt that points you toward the pillar and session type most relevant to what you're feeling right now.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I join from anywhere?<span class="faq-toggle">+</span></div><div class="faq-a">Yes. Wayfound is accessible worldwide with an internet connection. Session times are shown in your local timezone.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is this a replacement for therapy or medical care?<span class="faq-toggle">+</span></div><div class="faq-a">No. Wayfound offers wellness and self-development guidance and is not a substitute for licensed medical or mental health treatment.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is there a free way to try it?<span class="faq-toggle">+</span></div><div class="faq-a">Yes — the Daily Reset sessions run free, Monday through Friday, with no booking required.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="section-pad" id="download">
+    <div class="wrap">
+      <div class="download">
+        <span class="eyebrow">Coming soon</span>
+        <h2>Wayfound is almost ready for you.</h2>
+        <p>Leave your email and we'll let you know the moment the app is live on iOS and Android.</p>
+        <div class="store-row">
+          <a href="#" class="store-btn" onclick="return false;">▶ <span>Get it on<br><small>GOOGLE PLAY</small></span></a>
+          <a href="#" class="store-btn" onclick="return false;">🍎 <span>Download on the<br><small>APP STORE</small></span></a>
+        </div>
+        <form class="waitlist" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="joinWaitlist(event)">
+          <input type="hidden" name="form-name" value="waitlist">
+          <p style="display:none;"><label>Don't fill this out: <input name="bot-field"></label></p>
+          <input type="email" name="email" id="waitlistEmail" placeholder="you@example.com" required>
+          <button type="submit">Notify me</button>
+        </form>
+        <p class="waitlist-note" id="waitlistNote">We'll only email you about launch — no spam.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo">Way<em>found</em></a>
+        <p style="margin-top:14px;max-width:260px;">Real guides, five pillars, one place to begin.</p>
+      </div>
+      <div><h5>Explore</h5><ul>
+        <li><a href="#pillars">Pillars</a></li><li><a href="#sessions">Live Sessions</a></li><li><a href="#guides">Guides</a></li>
+      </ul></div>
+      <div><h5>Company</h5><ul>
+        <li><a href="#" onclick="openModal('about');return false;">About</a></li>
+        <li><a href="mailto:support@wayfound-app.example">Contact</a></li>
+      </ul></div>
+      <div><h5>Legal</h5><ul>
+        <li><a href="#" onclick="openModal('privacy');return false;">Privacy Policy</a></li>
+        <li><a href="#" onclick="openModal('terms');return false;">Terms of Service</a></li>
+        <li><a href="#" onclick="openModal('refund');return false;">Refund Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="tag-cloud">
+      <span>Reduce Stress</span><span>Heal Emotionally</span><span>Feel Happier</span><span>Deepen Relationships</span>
+      <span>Attract Love</span><span>Balance Energy</span><span>Sleep Better</span><span>Grow & Transform</span>
+      <span>Align with Purpose</span><span>Build Confidence</span><span>Ancient Wisdom</span><span>Manifest Abundance</span>
+      <span>Decode Your Path</span><span>Overcome Fear</span><span>Release Grief</span><span>Boost Focus</span>
+      <span>Anti-aging Rituals</span><span>Chronic Pain Relief</span><span>Family Harmony</span><span>Career Clarity</span>
+      <span>Money Mindset</span><span>Tarot Guidance</span><span>Astrology Readings</span><span>Numerology</span>
+      <span>Past-Life Insight</span><span>Akashic Wisdom</span><span>Sound Healing</span><span>Breath as Medicine</span>
+      <span>Chakra Balance</span><span>Kundalini Awakening</span><span>Forgiveness Practice</span><span>Energetic Release</span>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Wayfound. All rights reserved.</span>
+      <span>Made for those choosing to grow.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+  /* NAV */
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  /* PILLAR ACCORDION */
+  function togglePillar(headEl){
+    const item = headEl.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.pillar-item').forEach(i => { i.classList.remove('open'); i.querySelector('.pillar-toggle').textContent='+'; });
+    if(!isOpen){ item.classList.add('open'); item.querySelector('.pillar-toggle').textContent='×'; }
+  }
+  function openPillar(cat){
+    document.getElementById('pillars').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => {
+      const item = document.querySelector('.pillar-item[data-pillar="'+cat+'"]');
+      if(item && !item.classList.contains('open')) togglePillar(item.querySelector('.pillar-head'));
+    }, 450);
+  }
+
+  /* SESSION FILTER */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.session-card').forEach(card => {
+        if(f === 'all' || card.dataset.pillar === f){ card.classList.remove('hidden-card'); }
+        else{ card.classList.add('hidden-card'); }
+      });
+    });
+  });
+  function filterSessions(pillar){
+    const btn = document.querySelector('.filter-btn[data-filter="'+pillar+'"]');
+    if(btn) btn.click();
+    document.getElementById('sessions').scrollIntoView({behavior:'smooth'});
+  }
+
+  /* CHECK-IN WIDGET */
+  const pillarInfo = {
+    body:{label:'Body', color:'var(--body-c)', subs:['Yoga & Movement','Breathwork','Sleep Rituals']},
+    mind:{label:'Mind', color:'var(--mind-c)', subs:['Anxiety Relief','Anger Release','Journaling']},
+    heart:{label:'Heart', color:'var(--heart-c)', subs:['Couples Healing','Boundaries & Voice','Family Harmony']},
+    spirit:{label:'Spirit', color:'var(--spirit-c)', subs:['Meditation','Chakra & Energy Work','Reiki']},
+    abundance:{label:'Abundance', color:'var(--abundance-c)', subs:['Money Mindset','Career Clarity','Tarot & Oracle Reading']}
+  };
+  const checkinBody = document.getElementById('checkinBody');
+  const checkinProgress = document.getElementById('checkinProgress');
+
+  function renderStep1(){
+    checkinProgress.innerHTML = '<span class="active"></span><span></span>';
+    checkinBody.innerHTML = `
+      <div class="checkin-options">
+        <button class="checkin-opt" onclick="renderStep2('body')">My body feels off</button>
+        <button class="checkin-opt" onclick="renderStep2('mind')">My emotions feel heavy</button>
+        <button class="checkin-opt" onclick="renderStep2('heart')">A relationship needs care</button>
+        <button class="checkin-opt" onclick="renderStep2('spirit')">I feel disconnected</button>
+        <button class="checkin-opt" onclick="renderStep2('abundance')">Money or work feels stuck</button>
+      </div>`;
+  }
+
+  function renderStep2(pillar){
+    checkinProgress.innerHTML = '<span class="active"></span><span class="active"></span>';
+    const info = pillarInfo[pillar];
+    const optsHtml = info.subs.map(s => `<button class="checkin-opt" onclick="renderResult('${pillar}','${s}')">${s}</button>`).join('');
+    checkinBody.innerHTML = `
+      <div class="checkin-options">${optsHtml}</div>
+      <button class="checkin-restart" onclick="renderStep1()">‹ back</button>`;
+  }
+
+  function renderResult(pillar, sub){
+    const info = pillarInfo[pillar];
+    checkinBody.innerHTML = `
+      <div class="checkin-result">
+        <div class="badge" style="background:${info.color}">${info.label}</div>
+        <div>
+          <p style="margin-bottom:10px;">Start in <strong>${info.label}</strong>, focused on <strong>${sub}</strong>. We've filtered live sessions to that pillar below.</p>
+          <button class="btn-primary" onclick="filterSessions('${pillar}')">See matching sessions</button>
+        </div>
+      </div>
+      <button class="checkin-restart" onclick="renderStep1()">‹ start over</button>`;
+  }
+  renderStep1();
+
+  /* GUIDE MODALS */
+  const guideBios = {
+    arun:{name:'Arun Bhide', role:'Breathwork Facilitator', bio:'Arun has spent over a decade teaching functional breathing techniques to help people regulate stress in real time, without needing any equipment.'},
+    rohan:{name:'Rohan Mehta', role:'Nervous System Coach', bio:'Rohan works with clients on calming anxious thought spirals using grounded, practical nervous-system tools rather than abstract theory.'},
+    priya:{name:'Priya Nandan', role:'Communication Guide', bio:'Priya guides couples and families through difficult conversations, focused on being heard without escalating conflict.'},
+    devika:{name:'Devika Rao', role:'Energy Facilitator', bio:'Devika combines chakra-based energy work with grounded reflection, helping clients notice patterns held in the body.'}
+  };
+  function openGuide(key){
+    const g = guideBios[key];
+    document.getElementById('modalContent').innerHTML = `
+      <h3>${g.name}</h3>
+      <p style="color:var(--muted);margin-bottom:16px;">${g.role}</p>
+      <p>${g.bio}</p>
+      <div class="modal-disclaimer">In the real app, this would open a live booking calendar for a 1:1 session with ${g.name.split(' ')[0]}.</div>`;
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+
+  /* TESTIMONIAL CAROUSEL */
+  const slides = document.querySelectorAll('.testi-slide');
+  const dotsWrap = document.getElementById('testiDots');
+  let testiIndex = 0;
+  slides.forEach((_, i) => {
+    const d = document.createElement('span');
+    if(i===0) d.classList.add('active');
+    d.addEventListener('click', () => setTesti(i));
+    dotsWrap.appendChild(d);
+  });
+  function setTesti(i){
+    slides[testiIndex].classList.remove('active');
+    dotsWrap.children[testiIndex].classList.remove('active');
+    testiIndex = (i + slides.length) % slides.length;
+    slides[testiIndex].classList.add('active');
+    dotsWrap.children[testiIndex].classList.add('active');
+  }
+  function testiMove(dir){ setTesti(testiIndex + dir); }
+  let testiTimer = setInterval(() => testiMove(1), 6000);
+  document.getElementById('testiWrap').addEventListener('mouseenter', () => clearInterval(testiTimer));
+  document.getElementById('testiWrap').addEventListener('mouseleave', () => { testiTimer = setInterval(() => testiMove(1), 6000); });
+
+  /* FAQ */
+  function toggleFaq(qEl){
+    const item = qEl.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-toggle').textContent='+'; });
+    if(!isOpen){ item.classList.add('open'); item.querySelector('.faq-toggle').textContent='×'; }
+  }
+
+  /* WAITLIST — submits to Netlify Forms so emails land in your Netlify dashboard */
+  function joinWaitlist(e){
+    e.preventDefault();
+    const form = e.target;
+    const note = document.getElementById('waitlistNote');
+    const email = document.getElementById('waitlistEmail').value;
+    const data = new FormData(form);
+
+    fetch('/', {
+      method: 'POST',
+      headers: {'Content-Type':'application/x-www-form-urlencoded'},
+      body: new URLSearchParams(data).toString()
+    })
+    .then(() => {
+      note.textContent = "You're on the list — we'll email " + email + " at launch.";
+      note.style.color = 'var(--brass)';
+      form.reset();
+    })
+    .catch(() => {
+      note.textContent = "Something went wrong — please try again in a moment.";
+      note.style.color = 'var(--rose)';
+    });
+  }
+
+  /* LEGAL / SAMPLE MODALS */
+  const modalContents = {
+    about: `<h3>About Wayfound</h3><p>Wayfound connects people with real guides across five pillars of life: Body, Mind, Heart, Spirit, and Abundance, through live sessions, 1:1 work, and daily practices.</p><div class="modal-disclaimer">Placeholder text for a template site — replace with your real company story before publishing.</div>`,
+    privacy: `<h3>Privacy Policy</h3><p>This policy explains what Wayfound collects and how it's used.</p><h4>What we collect</h4><p>Account details, booking history, and payment confirmation records (never full card numbers).</p><h4>How we use it</h4><p>To provide bookings, process payments through our provider, and improve the platform.</p><h4>Your rights</h4><p>Request access, correction, or deletion of your data anytime via support.</p><div class="modal-disclaimer">Placeholder legal text — have a qualified lawyer review before publishing.</div>`,
+    terms: `<h3>Terms of Service</h3><p>By using Wayfound, you agree to these terms.</p><h4>Nature of the service</h4><p>Wayfound provides wellness and self-development content and connects users with independent guides. It is not a medical or licensed therapy service.</p><h4>Payments</h4><p>Fees are shown before checkout and processed securely by our payment provider.</p><div class="modal-disclaimer">Placeholder legal text — have a qualified lawyer review before publishing.</div>`,
+    refund: `<h3>Refund & Cancellation Policy</h3><h4>Group sessions</h4><p>Full refund if cancelled at least 24 hours before start time.</p><h4>1:1 sessions</h4><p>Full refund if cancelled at least 48 hours before the scheduled time.</p><div class="modal-disclaimer">Placeholder policy — adjust to match your actual business decisions, then have it reviewed.</div>`,
+    sample: `<h3>This is a template</h3><p>In your real app, this button would open the booking and payment flow. Here, it shows how the interaction feels.</p>`
+  };
+  function openModal(key){
+    document.getElementById('modalContent').innerHTML = modalContents[key] || modalContents.sample;
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+  function closeModal(){ document.getElementById('modalOverlay').classList.remove('active'); }
+  document.getElementById('modalOverlay').addEventListener('click', (e) => { if(e.target.id === 'modalOverlay') closeModal(); });
+</script>
+
+</body>
+</html>
