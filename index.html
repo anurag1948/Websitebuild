@@ -7,6 +7,9 @@
 <meta name="description" content="Wayfound connects you with real guides through live sessions, 1:1 sessions, and daily practices across five pillars of life.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Firebase (used to record bookings before payment) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
   :root{
     --ink:#1F2A22;
@@ -216,6 +219,9 @@
 </style>
 </head>
 <body>
+<div id="successBanner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:300;background:var(--abundance-c);color:#fff;text-align:center;padding:14px;font-size:0.92rem;font-weight:500;">
+  ✓ Your booking is confirmed. A receipt was sent to your email.
+</div>
 
 <header>
   <nav>
@@ -394,7 +400,7 @@
           <h4>Breath as Medicine</h4>
           <div class="session-guide">Arun Bhide · Breathwork Facilitator</div>
           <div class="session-meta"><span>Sat · 6:00 AM · 45 min</span><span class="session-price">$12</span></div>
-          <button class="reserve-btn" onclick="openModal('sample')">Reserve a seat</button>
+          <button class="reserve-btn" onclick="openBooking('breath-medicine')">Reserve a seat</button>
         </div>
 
         <div class="session-card" data-pillar="mind">
@@ -402,7 +408,7 @@
           <h4>Releasing Anxious Thought Loops</h4>
           <div class="session-guide">Rohan Mehta · Nervous System Coach</div>
           <div class="session-meta"><span>Sun · 7:00 PM · 60 min</span><span class="session-price">$16</span></div>
-          <button class="reserve-btn" onclick="openModal('sample')">Reserve a seat</button>
+          <button class="reserve-btn" onclick="openBooking('anxious-loops')">Reserve a seat</button>
         </div>
 
         <div class="session-card" data-pillar="heart">
@@ -410,7 +416,7 @@
           <h4>Speaking Truth Without Fear</h4>
           <div class="session-guide">Priya Nandan · Communication Guide</div>
           <div class="session-meta"><span>Tue · 6:30 PM · 60 min</span><span class="session-price">$18</span></div>
-          <button class="reserve-btn" onclick="openModal('sample')">Reserve a seat</button>
+          <button class="reserve-btn" onclick="openBooking('speaking-truth')">Reserve a seat</button>
         </div>
 
         <div class="session-card" data-pillar="spirit">
@@ -418,7 +424,7 @@
           <h4>Opening the Heart Chakra</h4>
           <div class="session-guide">Devika Rao · Energy Facilitator</div>
           <div class="session-meta"><span>Wed · 5:30 AM · 75 min</span><span class="session-price">$20</span></div>
-          <button class="reserve-btn" onclick="openModal('sample')">Reserve a seat</button>
+          <button class="reserve-btn" onclick="openBooking('heart-chakra')">Reserve a seat</button>
         </div>
 
         <div class="session-card" data-pillar="spirit">
@@ -426,7 +432,7 @@
           <h4>Akashic Records: Your Soul's Blueprint</h4>
           <div class="session-guide">Meher Vashisht · Akashic Reader</div>
           <div class="session-meta"><span>Fri · 11:00 AM · 90 min</span><span class="session-price">$28</span></div>
-          <button class="reserve-btn" onclick="openModal('sample')">Reserve a seat</button>
+          <button class="reserve-btn" onclick="openBooking('akashic-blueprint')">Reserve a seat</button>
         </div>
 
         <div class="session-card" data-pillar="abundance">
@@ -434,7 +440,7 @@
           <h4>Rewiring Money Blocks</h4>
           <div class="session-guide">Karan Oswal · Abundance Coach</div>
           <div class="session-meta"><span>Thu · 8:00 PM · 50 min</span><span class="session-price">$15</span></div>
-          <button class="reserve-btn" onclick="openModal('sample')">Reserve a seat</button>
+          <button class="reserve-btn" onclick="openBooking('money-blocks')">Reserve a seat</button>
         </div>
 
       </div>
@@ -498,7 +504,7 @@
       </div>
       <div class="pay-strip">
         <span>Payments processed via</span>
-        <span class="pill">Stripe</span><span class="pill">Cards</span><span class="pill">UPI</span><span class="pill">Wallets</span>
+        <span class="pill">Razorpay</span><span class="pill">UPI</span><span class="pill">Cards</span><span class="pill">Netbanking</span><span class="pill">Wallets</span>
       </div>
     </div>
   </section>
@@ -612,6 +618,120 @@
 </div>
 
 <script>
+  /* ============================================================
+     BOOKING + PAYMENT SETUP — read the comments, this is the part
+     you need to personalize with your own Firebase and Razorpay details.
+     ============================================================ */
+
+  // 1) PASTE YOUR FIREBASE CONFIG HERE (Firebase console → Project settings → Your apps → SDK setup)
+  const firebaseConfig = {
+    apiKey: "AIzaSyBZILNFoqz-PRWYRXZPQnwcULSN6q6bXnI",
+    authDomain: "wayfound-app-566ef.firebaseapp.com",
+    projectId: "wayfound-app-566ef",
+    storageBucket: "wayfound-app-566ef.firebasestorage.app",
+    messagingSenderId: "397939986949",
+    appId: "1:397939986949:web:a5400cbc26204d42df426c"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  // 2) Session + guide info used by the booking modal (id must match the button's openBooking('id') call)
+  const SESSIONS = {
+    'breath-medicine':{title:'Breath as Medicine', guide:'Arun Bhide', meta:'Sat · 6:00 AM · 45 min', price:12},
+    'anxious-loops':{title:'Releasing Anxious Thought Loops', guide:'Rohan Mehta', meta:'Sun · 7:00 PM · 60 min', price:16},
+    'speaking-truth':{title:'Speaking Truth Without Fear', guide:'Priya Nandan', meta:'Tue · 6:30 PM · 60 min', price:18},
+    'heart-chakra':{title:'Opening the Heart Chakra', guide:'Devika Rao', meta:'Wed · 5:30 AM · 75 min', price:20},
+    'akashic-blueprint':{title:"Akashic Records: Your Soul's Blueprint", guide:'Meher Vashisht', meta:'Fri · 11:00 AM · 90 min', price:28},
+    'money-blocks':{title:'Rewiring Money Blocks', guide:'Karan Oswal', meta:'Thu · 8:00 PM · 50 min', price:15},
+    'g-arun':{title:'1:1 Session with Arun Bhide', guide:'Arun Bhide', meta:'Private session · 45 min', price:45},
+    'g-rohan':{title:'1:1 Session with Rohan Mehta', guide:'Rohan Mehta', meta:'Private session · 45 min', price:45},
+    'g-priya':{title:'1:1 Session with Priya Nandan', guide:'Priya Nandan', meta:'Private session · 45 min', price:45},
+    'g-devika':{title:'1:1 Session with Devika Rao', guide:'Devika Rao', meta:'Private session · 45 min', price:45}
+  };
+
+  // 3) PASTE YOUR RAZORPAY PAYMENT LINK URLS HERE (Razorpay Dashboard → Payment Pages → create one per price above)
+  // Razorpay payment link/page URLs look like: https://rzp.io/l/xxxxxxx
+  const PAYMENT_LINKS = {
+    'breath-medicine': 'https://rzp.io/l/REPLACE_ME_12',
+    'anxious-loops': 'https://rzp.io/l/REPLACE_ME_16',
+    'speaking-truth': 'https://rzp.io/l/REPLACE_ME_18',
+    'heart-chakra': 'https://rzp.io/l/REPLACE_ME_20',
+    'akashic-blueprint': 'https://rzp.io/l/REPLACE_ME_28',
+    'money-blocks': 'https://rzp.io/l/REPLACE_ME_15',
+    'g-arun': 'https://rzp.io/l/REPLACE_ME_G45',
+    'g-rohan': 'https://rzp.io/l/REPLACE_ME_G45',
+    'g-priya': 'https://rzp.io/l/REPLACE_ME_G45',
+    'g-devika': 'https://rzp.io/l/REPLACE_ME_G45'
+  };
+
+  // 4) Booking modal — collects name + email, saves to Firestore, then sends the person to Razorpay to pay
+  function openBooking(id){
+    const s = SESSIONS[id];
+    document.getElementById('modalContent').innerHTML = `
+      <h3>${s.title}</h3>
+      <p style="color:var(--muted);margin-bottom:16px;">${s.guide} · ${s.meta} · <strong>$${s.price}</strong></p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <input type="text" id="bookName" placeholder="Your name" style="padding:12px 16px;border-radius:10px;border:1px solid var(--line);font-family:inherit;font-size:0.94rem;">
+        <input type="email" id="bookEmail" placeholder="Your email" style="padding:12px 16px;border-radius:10px;border:1px solid var(--line);font-family:inherit;font-size:0.94rem;">
+        <button class="btn-primary" id="bookSubmitBtn" onclick="submitBooking('${id}')">Continue to secure payment</button>
+        <p id="bookError" style="color:var(--rose);font-size:0.85rem;display:none;"></p>
+      </div>
+      <div class="modal-disclaimer">You'll be redirected to Razorpay's secure checkout to complete payment. Your seat is held once payment is confirmed.</div>`;
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+
+  function submitBooking(id){
+    const nameEl = document.getElementById('bookName');
+    const emailEl = document.getElementById('bookEmail');
+    const errorEl = document.getElementById('bookError');
+    const btn = document.getElementById('bookSubmitBtn');
+    const name = nameEl.value.trim();
+    const email = emailEl.value.trim();
+
+    if(!name || !email || !email.includes('@')){
+      errorEl.textContent = 'Please enter your name and a valid email.';
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    const s = SESSIONS[id];
+    btn.textContent = 'Saving your booking…';
+    btn.disabled = true;
+
+    db.collection('bookings').add({
+      sessionId: id,
+      sessionTitle: s.title,
+      guide: s.guide,
+      name: name,
+      email: email,
+      price: s.price,
+      status: 'pending_payment',
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    })
+    .then(() => {
+      // Note: Razorpay payment links don't support prefilling email via URL (security policy) —
+      // the customer will re-enter it on Razorpay's page, which is expected.
+      const link = PAYMENT_LINKS[id];
+      window.location.href = link;
+    })
+    .catch((err) => {
+      console.error(err);
+      errorEl.textContent = 'Something went wrong saving your booking — please try again.';
+      errorEl.style.display = 'block';
+      btn.textContent = 'Continue to secure payment';
+      btn.disabled = false;
+    });
+  }
+
+  // 5) After Razorpay payment, it redirects back here with #booked in the URL — show the confirmation banner
+  window.addEventListener('load', () => {
+    if(window.location.hash === '#booked'){
+      const banner = document.getElementById('successBanner');
+      banner.style.display = 'block';
+      setTimeout(() => { banner.style.display = 'none'; }, 6000);
+    }
+  });
+
   /* NAV */
   const menuBtn = document.getElementById('menuBtn');
   const navLinks = document.getElementById('navLinks');
@@ -699,10 +819,10 @@
 
   /* GUIDE MODALS */
   const guideBios = {
-    arun:{name:'Arun Bhide', role:'Breathwork Facilitator', bio:'Arun has spent over a decade teaching functional breathing techniques to help people regulate stress in real time, without needing any equipment.'},
-    rohan:{name:'Rohan Mehta', role:'Nervous System Coach', bio:'Rohan works with clients on calming anxious thought spirals using grounded, practical nervous-system tools rather than abstract theory.'},
-    priya:{name:'Priya Nandan', role:'Communication Guide', bio:'Priya guides couples and families through difficult conversations, focused on being heard without escalating conflict.'},
-    devika:{name:'Devika Rao', role:'Energy Facilitator', bio:'Devika combines chakra-based energy work with grounded reflection, helping clients notice patterns held in the body.'}
+    arun:{name:'Arun Bhide', role:'Breathwork Facilitator', bio:'Arun has spent over a decade teaching functional breathing techniques to help people regulate stress in real time, without needing any equipment.', bookingId:'g-arun'},
+    rohan:{name:'Rohan Mehta', role:'Nervous System Coach', bio:'Rohan works with clients on calming anxious thought spirals using grounded, practical nervous-system tools rather than abstract theory.', bookingId:'g-rohan'},
+    priya:{name:'Priya Nandan', role:'Communication Guide', bio:'Priya guides couples and families through difficult conversations, focused on being heard without escalating conflict.', bookingId:'g-priya'},
+    devika:{name:'Devika Rao', role:'Energy Facilitator', bio:'Devika combines chakra-based energy work with grounded reflection, helping clients notice patterns held in the body.', bookingId:'g-devika'}
   };
   function openGuide(key){
     const g = guideBios[key];
@@ -710,7 +830,7 @@
       <h3>${g.name}</h3>
       <p style="color:var(--muted);margin-bottom:16px;">${g.role}</p>
       <p>${g.bio}</p>
-      <div class="modal-disclaimer">In the real app, this would open a live booking calendar for a 1:1 session with ${g.name.split(' ')[0]}.</div>`;
+      <button class="btn-primary" style="margin-top:18px;" onclick="openBooking('${g.bookingId}')">Book a 1:1 session — $45</button>`;
     document.getElementById('modalOverlay').classList.add('active');
   }
 
