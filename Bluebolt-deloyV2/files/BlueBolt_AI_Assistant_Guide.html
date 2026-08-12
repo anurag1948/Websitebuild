@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlueBolt AI Assistant &amp; Agentic AI — Complete Setup Guide (No Technical Background Needed)</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f8f9fa; color: #333; }
+.header { background: #000048; color: white; padding: 24px 32px; }
+.header h1 { margin: 0 0 6px; font-size: 22px; }
+.header p { margin: 0; font-size: 14px; opacity: 0.85; }
+.container { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+.banner { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 8px; padding: 14px 18px; margin-bottom: 24px; font-size: 13px; line-height: 1.6; color: #1b5e20; }
+.plainbox { background: #fffbe6; border: 1px solid #ffe58f; border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; font-size: 13.5px; line-height: 1.7; }
+.plainbox .pb-title { font-weight: bold; color: #876800; margin-bottom: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+.toc { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px 24px; margin-bottom: 24px; }
+.toc h2 { margin: 0 0 12px; font-size: 16px; color: #000048; }
+.toc a { display: block; font-size: 13px; color: #1E7EA1; text-decoration: none; padding: 3px 0; }
+.toc a:hover { text-decoration: underline; }
+.toc .indent { padding-left: 16px; font-size: 12px; }
+.phase { background: white; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 24px; overflow: hidden; }
+.phase-header { padding: 16px 24px; color: white; }
+.phase-header h2 { margin: 0 0 4px; font-size: 18px; }
+.phase-header p { margin: 0; font-size: 13px; opacity: 0.85; }
+.step { border-top: 1px solid #eee; padding: 20px 24px; }
+.step:first-child { border-top: none; }
+.step-title { font-size: 16px; font-weight: bold; color: #000048; margin: 0 0 4px; }
+.what { background: #f0f4ff; border-left: 3px solid #1E7EA1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-bottom: 14px; font-size: 13px; line-height: 1.6; }
+.why { background: #fdf0ff; border-left: 3px solid #8e24aa; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-bottom: 14px; font-size: 13px; line-height: 1.6; }
+.benefit { background: #e8f5e9; border-left: 3px solid #2e7d32; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-bottom: 14px; font-size: 13px; line-height: 1.6; }
+.cred { background: #fff4e0; border: 1px solid #f0b429; border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; font-size: 12.5px; line-height: 1.6; }
+.cred .cred-title { font-weight: bold; color: #92620a; text-transform: uppercase; font-size: 11px; letter-spacing: 0.04em; margin-bottom: 4px; }
+.section-label { font-size: 11px; font-weight: bold; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin: 14px 0 6px; }
+.click-steps { margin: 0; padding: 0; list-style: none; counter-reset: click; }
+.click-steps li { font-size: 13px; padding: 7px 0 7px 30px; line-height: 1.55; position: relative; border-bottom: 1px dashed #eee; }
+.click-steps li:last-child { border-bottom: none; }
+.click-steps li::before { counter-increment: click; content: counter(click); position: absolute; left: 0; top: 6px; width: 20px; height: 20px; background: #000048; color: white; border-radius: 50%; font-size: 10.5px; font-weight: bold; text-align: center; line-height: 20px; }
+.click-steps b { color: #000048; }
+.step-list { margin: 0; padding: 0 0 0 20px; }
+.step-list li { font-size: 13px; padding: 4px 0; line-height: 1.5; }
+.code-label { font-size: 11px; font-weight: bold; color: #555; text-transform: uppercase; margin: 12px 0 4px; }
+pre { background: #f4f4f4; border: 1px solid #ddd; border-radius: 6px; padding: 12px 14px; font-family: Consolas, monospace; font-size: 12px; line-height: 1.7; overflow-x: auto; margin: 0 0 12px; white-space: pre-wrap; word-break: break-word; }
+.tip { background: #e8f4fb; border-left: 3px solid #1E7EA1; padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 12px; margin: 10px 0; line-height: 1.5; }
+.warn { background: #fff8e1; border-left: 3px solid #f59e0b; padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 12px; margin: 10px 0; line-height: 1.5; }
+.deliverables { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.del-item { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 20px; padding: 3px 10px; font-size: 11px; color: #2e7d32; }
+.divider { border: none; border-top: 2px solid #eee; margin: 0; }
+table.credtable { width:100%; border-collapse: collapse; font-size: 11.5px; margin: 10px 0; }
+table.credtable th { background:#000048; color:white; padding:6px 10px; text-align:left; }
+table.credtable td { padding:6px 10px; border-bottom:1px solid #eee; }
+table.credtable tr:nth-child(even) td { background:#f9f9f9; }
+.difficulty { display:inline-block; padding:3px 12px; border-radius:12px; font-size:11px; font-weight:bold; margin-left:8px; vertical-align:middle; }
+.diff-easy { background:#e8f5e9; color:#2e7d32; }
+.diff-medium { background:#fff2e0; color:#e65100; }
+.diff-hard { background:#fdeaea; color:#c62828; }
+.analogy { background:#f3e8fb; border-left:3px solid #8e24aa; padding:10px 14px; border-radius:0 6px 6px 0; margin-bottom:14px; font-size:13px; line-height:1.6; font-style:italic; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>BlueBolt AI Assistant &amp; Agentic AI</h1>
+  <p>Complete setup guide — MCP servers, chat assistant on Claude/ChatGPT/Copilot, and the autonomous risk-analysis agent. Written for zero prior technical knowledge.</p>
+</div>
+
+<div class="container">
+
+<div class="banner">
+  <strong>What's new in this guide:</strong> BlueBolt now has two "always-on" custom MCP servers (one for on-prem AD, one for Entra ID) that any AI chat app can plug into and query live, a shared "BlueBolt AI Assistant" personality usable in Claude, ChatGPT, or Microsoft Copilot, and a new Agentic AI component that investigates the environment on its own and writes a prioritized remediation roadmap — not just a score.
+</div>
+
+<div class="plainbox">
+  <div class="pb-title">Before anything else — what is "MCP," in plain English?</div>
+  Think of your Active Directory and Entra ID as a locked filing cabinet full of useful information — who has access to what, which accounts look risky, which servers are unhealthy. Normally, an AI chatbot like Claude or ChatGPT has no key to that cabinet — it can only talk about things in general, or things you type in yourself.
+  <br><br>
+  <strong>MCP (Model Context Protocol) is the key.</strong> It's a small program — we call it a "server," though it's really just a little translator — that sits next to the filing cabinet, knows how to open specific drawers, and knows how to hand what's inside to whichever AI chat app asks for it, safely and only for the drawers it's been given permission to open. Once that little translator is running and connected to your AI chat app, you can just ask the AI a question in plain English — "which accounts haven't logged in in 90 days?" — and the AI opens the right drawer itself and gives you a real, current answer instead of a guess.
+  <br><br>
+  BlueBolt now ships with <strong>two</strong> of these translators: one that knows how to open the on-prem Active Directory drawers, and one that knows how to open the Entra ID (cloud) drawers. This guide walks through setting both up, and connecting them to three different AI chat apps.
+</div>
+
+<div class="toc">
+  <h2>Contents</h2>
+  <a href="#s1">Step 1 — The Two BlueBolt MCP Servers, Explained</a>
+  <a href="#s2">Step 2 — Turning the MCP Servers On</a>
+  <a href="#s3">Step 3 — Connect to Claude Desktop <span class="difficulty diff-easy">Easy</span></a>
+  <a href="#s4">Step 4 — Give the Assistant Its Personality (all platforms)</a>
+  <a href="#s5">Step 5 — Try It Out in Claude</a>
+  <a href="#s6">Step 6 — Before ChatGPT or Copilot: the Remote Server Requirement</a>
+  <a href="#s7">Step 7 — Standing Up a Remote (Internet-Reachable) MCP Server <span class="difficulty diff-hard">Advanced</span></a>
+  <a href="#s8">Step 8 — Connect to ChatGPT <span class="difficulty diff-medium">Medium</span></a>
+  <a href="#s9">Step 9 — Connect to Microsoft Copilot <span class="difficulty diff-hard">Advanced</span></a>
+  <a href="#s10">Step 10 — The Agentic AI Advisor, Explained</a>
+  <a href="#s11">Step 11 — Setting Up the Agentic AI Advisor</a>
+  <a href="#s12">Step 12 — Running It and Reading the Roadmap</a>
+  <a href="#s13">Step 13 — Which Option Should You Actually Set Up?</a>
+  <a href="#s14">Step 14 — Complete Credentials Summary</a>
+</div>
+
+<!-- ═══════════════ STEP 1 ═══════════════ -->
+<div class="phase" id="s1">
+  <div class="phase-header" style="background:#0e4d82">
+    <h2>Step 1 — The Two BlueBolt MCP Servers, Explained</h2>
+    <p>What each one actually is, and what it can answer.</p>
+  </div>
+  <div class="step">
+    <div class="analogy">Picture two translators sitting in two different rooms. One sits next to your on-prem filing cabinet (Active Directory) and only speaks the language that cabinet understands. The other sits next to your cloud filing cabinet (Entra ID / Microsoft 365) and only speaks that one's language. Neither translator can wander into the other's room — each is scoped to exactly one system.</div>
+
+    <div class="section-label">bluebolt-onprem-ad (the on-prem translator)</div>
+    <div class="what">A small Python program, already included in your BlueBolt package at <code>mcp\ad_mcp_server.py</code>. It knows how to answer:</div>
+    <ol class="step-list">
+      <li>"Which accounts haven't logged in for N days?"</li>
+      <li>"Who's in Domain Admins, Enterprise Admins, or Schema Admins?"</li>
+      <li>"What Domain Controllers exist, and what OS are they running?"</li>
+      <li>"Give me an overall health summary" (a quick score combining the above)</li>
+    </ol>
+
+    <div class="section-label">bluebolt-entra-id (the cloud translator)</div>
+    <div class="what">A second small Python program, at <code>mcp\entra_mcp_server.py</code> (new — added specifically for this guide). It knows how to answer:</div>
+    <ol class="step-list">
+      <li>"Which Entra ID users haven't signed in for N days?"</li>
+      <li>"Who doesn't have MFA registered?"</li>
+      <li>"Are there any active risk detections?" (needs Entra ID P2 licensing to return real data)</li>
+      <li>"How many users are licensed vs. unlicensed?"</li>
+      <li>"Give me an overall Entra ID health summary"</li>
+    </ol>
+
+    <div class="benefit"><strong>Why two separate programs instead of one:</strong> each one uses a completely different credential (the read-only AD service account for one, the App Registration's secret for the other) and talks to a completely different system (on-prem LDAP vs. cloud Graph API). Keeping them separate means if you ever need to remove or replace one, the other keeps working untouched — the same reasoning as having two different keys for two different doors instead of one master key.</div>
+
+    <div class="cred"><div class="cred-title">Credentials used</div>Exactly the same two identities used everywhere else in BlueBolt — the read-only AD service account and the App Registration client secret, both already stored in <code>config\.env</code> from the original deployment. No new credential is created for this step.</div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 2 ═══════════════ -->
+<div class="phase" id="s2">
+  <div class="phase-header" style="background:#3b6d11">
+    <h2>Step 2 — Turning the MCP Servers On</h2>
+    <p>You don't actually "start" these yourself — the AI chat app does it for you.</p>
+  </div>
+  <div class="step">
+    <div class="what">This is the single most surprising thing for anyone new to MCP: <strong>you never manually launch these programs and leave them running.</strong> Claude Desktop starts each one itself, automatically, the moment you open a chat, and closes it again when you close the chat. Think of it less like starting a service and more like Claude briefly picking up a translator on its way into the room, then putting it back down when it leaves.</div>
+    <div class="why">This is why the setup in Step 3 is just editing one small settings file and restarting the app — there's no "run this script and leave the window open" step for the local (Claude Desktop) path. That requirement only shows up later, in Step 7, for the remote server needed by ChatGPT and Copilot — flagged clearly when we get there.</div>
+    <div class="tip">If you want to confirm a server works <em>before</em> connecting it to any AI app, you can run it by hand once as a quick test: open PowerShell, type <code>python C:\BlueBolt\mcp\ad_mcp_server.py</code>, press Enter. If it prints "BlueBolt AD MCP Server starting (stdio, for Claude Desktop)..." and just sits there waiting, that's correct — press <b>Ctrl+C</b> to stop it, then move on to Step 3. That waiting behavior is normal; it's supposed to just sit and listen.</div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 3 ═══════════════ -->
+<div class="phase" id="s3">
+  <div class="phase-header" style="background:#0e4d82">
+    <h2>Step 3 — Connect to Claude Desktop <span class="difficulty diff-easy">Easy — about 5 minutes</span></h2>
+    <p>The simplest of the three, because Claude Desktop can talk to a program running locally on your own machine directly.</p>
+  </div>
+  <div class="step">
+    <div class="cred"><div class="cred-title">Credentials required for this step</div>None beyond what's already in <code>config\.env</code> — you're not logging into anything new here.</div>
+
+    <div class="section-label">Exact clicks — installing Claude Desktop, if you haven't already</div>
+    <ol class="click-steps">
+      <li>Go to <b>claude.ai/download</b> in a browser.</li>
+      <li>Click the download button for Windows (or Mac, if that's what you're using).</li>
+      <li>Once downloaded, double-click the installer file and follow the on-screen prompts (Next, Next, Finish — a standard installer).</li>
+      <li>Open Claude Desktop and sign in with your Claude account.</li>
+    </ol>
+
+    <div class="section-label">Exact clicks — finding and editing the config file</div>
+    <ol class="click-steps">
+      <li>In Claude Desktop, click the <b>Claude</b> menu at the very top-left of the screen (on Windows this may be under a hamburger/three-line icon, or in the top menu bar on Mac).</li>
+      <li>Click <b>Settings...</b></li>
+      <li>Click the <b>Developer</b> tab on the left side of the Settings window.</li>
+      <li>Click the <b>Edit Config</b> button. This opens a folder in File Explorer containing a file named <b>claude_desktop_config.json</b> — if the file doesn't exist yet, Claude Desktop creates an empty one for you the first time you click this.</li>
+      <li>Right-click that file and open it with Notepad (right-click → <b>Open with</b> → <b>Notepad</b>).</li>
+    </ol>
+
+    <div class="section-label">Exact clicks — copying in the BlueBolt configuration</div>
+    <ol class="click-steps">
+      <li>In your extracted BlueBolt-Deploy folder, open <b>mcp\claude_desktop_config.template.json</b> (right-click → <b>Open with</b> → <b>Notepad</b>).</li>
+      <li>Select all its contents (<b>Ctrl+A</b>), copy it (<b>Ctrl+C</b>).</li>
+      <li>Switch to the <code>claude_desktop_config.json</code> Notepad window, select all (<b>Ctrl+A</b>), and paste over it (<b>Ctrl+V</b>) — this replaces whatever was there with the BlueBolt configuration.</li>
+      <li>Find the two occurrences of <code>&lt;INSTALL_ROOT&gt;</code> in the pasted text and replace each with your actual install path, typically <code>C:\\BlueBolt</code> (note: inside this file, every single backslash needs to be typed twice — <code>C:\\BlueBolt</code>, not <code>C:\BlueBolt</code> — this is a requirement of the file format, not a typo).</li>
+      <li>Click <b>File</b> → <b>Save</b>, then close Notepad.</li>
+    </ol>
+
+    <div class="section-label">Exact clicks — restarting Claude Desktop</div>
+    <ol class="click-steps">
+      <li>Fully quit Claude Desktop — right-click its icon in the Windows system tray (bottom-right, near the clock) and click <b>Quit</b>, rather than just closing the window (closing the window alone often leaves it running in the background, which won't pick up your change).</li>
+      <li>Re-open Claude Desktop from the Start menu.</li>
+      <li>Start a new chat. Look for a small tools/plug icon near the message box — click it, and you should see <b>bluebolt-onprem-ad</b> and <b>bluebolt-entra-id</b> listed as available tools.</li>
+    </ol>
+    <div class="warn">If they don't appear: double-check every backslash in the file was doubled, and that the path actually matches where BlueBolt is installed on this machine. A single wrong character in this file is the most common reason this step doesn't work the first time.</div>
+
+    <div class="deliverables">
+      <span class="del-item">✓ Both MCP servers visible in a new Claude Desktop chat</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 4 ═══════════════ -->
+<div class="phase" id="s4">
+  <div class="phase-header" style="background:#7B1FA2">
+    <h2>Step 4 — Give the Assistant Its Personality</h2>
+    <p>Without this step, you have two working tools but no "BlueBolt AI Assistant" — just Claude with extra abilities and no particular character.</p>
+  </div>
+  <div class="step">
+    <div class="what">BlueBolt includes a ready-written instructions text (<code>mcp\BlueBolt_Assistant_Persona.md</code>) that tells the AI how to behave: check live data instead of guessing, explain things in plain language, and stay strictly read-only. Pasting this into a "Project" (Claude) or "Custom GPT" (ChatGPT) or "Agent instructions" (Copilot) is what turns a generic AI chat into something that feels like one consistent "BlueBolt AI Assistant" product, no matter which app it's running in.</div>
+
+    <div class="section-label">Exact clicks — Claude Projects</div>
+    <ol class="click-steps">
+      <li>In Claude Desktop (or claude.ai in a browser), click <b>Projects</b> in the left-hand sidebar.</li>
+      <li>Click <b>+ Create project</b>.</li>
+      <li>Give it a name, e.g. <b>BlueBolt AI Assistant</b>, and click <b>Create</b>.</li>
+      <li>Inside the new project, click <b>Set custom instructions</b> (or the pencil/edit icon near "Instructions").</li>
+      <li>Open <code>mcp\BlueBolt_Assistant_Persona.md</code> in Notepad, copy the text inside the triple-backtick code block only (the actual instructions, not the surrounding explanation), and paste it into the instructions box.</li>
+      <li>Click <b>Save</b>.</li>
+      <li>Start every future BlueBolt conversation from inside this Project rather than a plain new chat, so the personality and the two MCP tools are both active together.</li>
+    </ol>
+    <div class="why">Projects remember their instructions and their connected tools between conversations, so this is a one-time setup rather than something you re-paste every time you want to ask a question.</div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 5 ═══════════════ -->
+<div class="phase" id="s5">
+  <div class="phase-header" style="background:#0f6e56">
+    <h2>Step 5 — Try It Out in Claude</h2>
+    <p>Confirming the whole thing actually works, with real questions.</p>
+  </div>
+  <div class="step">
+    <ol class="click-steps">
+      <li>Inside your new BlueBolt AI Assistant project, start a new chat.</li>
+      <li>Type: <b>How many accounts haven't logged in in 90 days, on-prem and in Entra ID?</b> and press Enter.</li>
+      <li>Watch for a brief "Using tool..." indicator — this is Claude calling the MCP servers, not answering from memory.</li>
+      <li>Try a second question: <b>Who's in Domain Admins right now, and does anything there look unusual?</b></li>
+      <li>Try a third: <b>Summarize our overall identity risk in one paragraph a non-technical manager would understand.</b></li>
+    </ol>
+    <div class="benefit">This is the moment that's genuinely different from the static HTML report: the report shows this week's snapshot; the assistant can be asked <em>anything</em>, phrased however you like, and it goes and checks live rather than being limited to whatever the report author decided to include.</div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 6 ═══════════════ -->
+<div class="phase" id="s6">
+  <div class="phase-header" style="background:#C62828">
+    <h2>Step 6 — Before ChatGPT or Copilot: the Remote Server Requirement</h2>
+    <p>Read this before attempting either — it explains why Steps 8 and 9 are meaningfully more work than Step 3 was.</p>
+  </div>
+  <div class="step">
+    <div class="what">Claude Desktop can start a program on your own computer and talk to it directly (that's the "stdio" method from Step 2) — but <strong>ChatGPT and Microsoft Copilot cannot do this at all.</strong> Both only know how to talk to an MCP server that lives on the internet, at a real web address, reachable from Microsoft's or OpenAI's own servers — not a program running quietly on a machine inside your office.</div>
+    <div class="why"><strong>Why this matters practically:</strong> it means the same <code>ad_mcp_server.py</code> and <code>entra_mcp_server.py</code> files need to run in a different mode ("streamable-http" instead of "stdio" — already built into both scripts, just needs a different command to start them), sitting behind a real internet-facing address with a valid security certificate, protected by a login system (OAuth) so random strangers on the internet can't query your Active Directory. None of that is needed for Claude Desktop. All of it is needed for ChatGPT or Copilot.</div>
+    <div class="warn"><strong>The most important sentence in this entire guide:</strong> these two MCP servers can read sensitive identity data — user lists, admin group membership, security risk detections. Putting a copy of either one on the public internet without a real login system in front of it is not a shortcut worth taking, even temporarily, even for testing. Step 7 below builds that login system in properly rather than skipping it.</div>
+    <div class="tip">If ChatGPT/Copilot access isn't something the client specifically asked for, it's entirely reasonable to stop here and stick with Claude Desktop (Steps 3–5) plus the HTML report and Agentic AI roadmap (Steps 10–12) — those two together cover the vast majority of what a client actually wants, with none of the hosting overhead below.</div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 7 ═══════════════ -->
+<div class="phase" id="s7">
+  <div class="phase-header" style="background:#444441">
+    <h2>Step 7 — Standing Up a Remote MCP Server <span class="difficulty diff-hard">Advanced — plan for an hour, and a small monthly cloud cost</span></h2>
+    <p>The recommended path: Azure Container Apps, because it gives you a real HTTPS address and a built-in login system without writing any authentication code.</p>
+  </div>
+  <div class="step">
+    <div class="cred"><div class="cred-title">Credentials required</div>An Azure subscription with rights to create resources (Contributor role is enough) — a different requirement from anything else in BlueBolt so far, and one with a real, ongoing cost (typically a few dollars a month for a small container running occasionally).</div>
+
+    <div class="section-label">Exact clicks — creating the Container App</div>
+    <ol class="click-steps">
+      <li>Go to <b>portal.azure.com</b> and sign in.</li>
+      <li>In the top search box, type <b>Container Apps</b> and click the matching service.</li>
+      <li>Click <b>+ Create</b>.</li>
+      <li>Choose a <b>Resource group</b> (create a new one called e.g. <b>BlueBolt-Remote</b> by clicking <b>Create new</b>).</li>
+      <li>Under <b>Container App name</b>, type <b>bluebolt-mcp</b>.</li>
+      <li>Choose a <b>Region</b> close to the client.</li>
+      <li>Click <b>Next: Container</b>. For a first deployment, leave the default quickstart image ticked, then come back and swap in your own image once you've built one (this typically involves your developer packaging <code>entra_mcp_server.py</code> and <code>ad_mcp_server.py</code> into a small Docker image — the specifics depend on your build pipeline, which is why this whole step is marked Advanced).</li>
+      <li>Click <b>Review + create</b>, then <b>Create</b>, and wait for deployment to finish (a minute or two).</li>
+      <li>Once created, click <b>Go to resource</b> — the <b>Application Url</b> shown on the Overview page (something like <code>https://bluebolt-mcp.happysea123.eastus.azurecontainerapps.io</code>) is your real, internet-reachable, automatically-HTTPS-secured address.</li>
+    </ol>
+
+    <div class="section-label">Exact clicks — turning on the built-in login system (Easy Auth)</div>
+    <ol class="click-steps">
+      <li>In the left-hand menu of your Container App, click <b>Authentication</b>.</li>
+      <li>Click <b>+ Add identity provider</b>.</li>
+      <li>Choose <b>Microsoft</b> from the dropdown.</li>
+      <li>Under <b>App registration</b>, leave <b>Create new app registration</b> selected — Azure handles this automatically, no need to have done Step 1 of the earlier deployment guide again separately.</li>
+      <li>Under <b>Restrict access</b>, choose <b>Require authentication</b> — this is the setting that actually blocks anonymous internet visitors.</li>
+      <li>Click <b>Add</b>.</li>
+    </ol>
+    <div class="why">Easy Auth is Azure's built-in username/password + login-screen system — choosing it here means you get real OAuth protection in front of your MCP server without writing a single line of authentication code, which is exactly the trade-off that makes this "Advanced" rather than "Expert."</div>
+
+    <div class="deliverables">
+      <span class="del-item">✓ Real HTTPS address obtained</span>
+      <span class="del-item">✓ Login requirement enabled (no anonymous access)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 8 ═══════════════ -->
+<div class="phase" id="s8">
+  <div class="phase-header" style="background:#0e4d82">
+    <h2>Step 8 — Connect to ChatGPT <span class="difficulty diff-medium">Medium — needs Step 7 done first</span></h2>
+    <p>Requires a Plus, Pro, Business, Enterprise, or Education ChatGPT plan.</p>
+  </div>
+  <div class="step">
+    <div class="section-label">Exact clicks — turning on Developer Mode</div>
+    <ol class="click-steps">
+      <li>Open ChatGPT in a web browser and sign in.</li>
+      <li>Click your profile icon/name in the bottom-left corner.</li>
+      <li>Click <b>Settings</b>.</li>
+      <li>Click <b>Apps</b> (or <b>Connectors</b>, depending on your account type) in the left-hand list.</li>
+      <li>Click <b>Advanced settings</b>.</li>
+      <li>Toggle <b>Developer mode</b> to <b>On</b>.</li>
+      <li>If you're on a Business or Enterprise workspace and don't see this toggle at all, an admin needs to enable it first: <b>Workspace Settings</b> → <b>Permissions &amp; Roles</b> → <b>Connected Data</b> → tick <b>Create custom MCP connectors</b>.</li>
+    </ol>
+    <div class="section-label">Exact clicks — adding the BlueBolt connector</div>
+    <ol class="click-steps">
+      <li>Still in Settings, click <b>Connectors</b>.</li>
+      <li>Click <b>Create</b> (or <b>+ Add custom connector</b>).</li>
+      <li>In the <b>Name</b> field, type <b>BlueBolt AI Assistant</b>.</li>
+      <li>In the <b>Description</b> field, type something like: <b>Reads live Active Directory and Entra ID identity security data — use for questions about stale accounts, MFA gaps, privileged access, and domain controller health.</b> (ChatGPT reads this description to decide when to use the connector, so being specific here matters.)</li>
+      <li>In the <b>MCP server URL</b> field, paste the Application URL from Step 7, followed by <code>/mcp</code> — e.g. <code>https://bluebolt-mcp.happysea123.eastus.azurecontainerapps.io/mcp</code>.</li>
+      <li>Under <b>Authentication</b>, choose <b>OAuth</b>.</li>
+      <li>Click <b>Save</b> (or <b>Create</b>).</li>
+      <li>The first time you use it in a chat, a browser consent screen opens, showing the Microsoft sign-in from Step 7's Easy Auth — sign in and click <b>Accept</b>/<b>Continue</b>.</li>
+    </ol>
+    <div class="section-label">Exact clicks — using it in a chat</div>
+    <ol class="click-steps">
+      <li>Start a new chat.</li>
+      <li>Click the <b>+</b> icon next to the message box.</li>
+      <li>Find <b>BlueBolt AI Assistant</b> in the list and toggle it on for this conversation.</li>
+      <li>Ask your question, e.g. <b>Which Entra ID users have no MFA registered?</b></li>
+    </ol>
+    <div class="warn">Connectors are enabled per-conversation, not permanently — you'll repeat the "toggle it on" click for each new chat where you want ChatGPT to use it. This is a ChatGPT platform behavior, not something BlueBolt controls.</div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 9 ═══════════════ -->
+<div class="phase" id="s9">
+  <div class="phase-header" style="background:#0277BD">
+    <h2>Step 9 — Connect to Microsoft Copilot <span class="difficulty diff-hard">Advanced — needs Step 7, plus a Copilot Studio licence</span></h2>
+    <p>The most involved of the three integrations, and the one most likely to need your IT/Power Platform admin involved.</p>
+  </div>
+  <div class="step">
+    <div class="cred"><div class="cred-title">Credentials required</div>Access to <b>Microsoft Copilot Studio</b> (part of the Power Platform — a separate licence from a standard Microsoft 365 Copilot seat, so confirm the client already has this before promising it), plus <b>Cloud Application Administrator</b> rights in the client's Entra tenant to finish the authentication linkup.</div>
+
+    <div class="section-label">Exact clicks — creating the agent</div>
+    <ol class="click-steps">
+      <li>Go to <b>copilotstudio.microsoft.com</b> and sign in.</li>
+      <li>Click <b>Create</b> in the left-hand navigation.</li>
+      <li>Click <b>New agent</b>.</li>
+      <li>Give it a name, e.g. <b>BlueBolt AI Assistant</b>, and a short description.</li>
+      <li>Click <b>Create</b>.</li>
+    </ol>
+    <div class="section-label">Exact clicks — adding the BlueBolt MCP server as a tool</div>
+    <ol class="click-steps">
+      <li>Inside your new agent, click the <b>Tools</b> tab.</li>
+      <li>Click <b>Add a tool</b>.</li>
+      <li>Click <b>New tool</b>, then look for <b>Model Context Protocol</b> in the list (the "MCP onboarding wizard").</li>
+      <li>Paste the same URL from Step 7 (ending in <code>/mcp</code>) into the server address field.</li>
+      <li>In the <b>Connection</b> dropdown, click <b>Create new connection</b>, then click <b>Create</b>.</li>
+      <li>A Microsoft sign-in window appears — sign in with an account that has access to the client's tenant, click <b>Accept</b>.</li>
+      <li>Copy the <b>Redirect URL</b> Copilot Studio shows you after this step — you'll need it in the next section.</li>
+      <li>Click <b>Add and configure</b>.</li>
+    </ol>
+    <div class="section-label">Exact clicks — finishing the authentication link (the step people most often miss)</div>
+    <ol class="click-steps">
+      <li>Go to <b>entra.microsoft.com</b> (the Entra admin center).</li>
+      <li>Click <b>App registrations</b> in the left-hand menu.</li>
+      <li>Find the app registration Azure created automatically back in Step 7's Easy Auth setup, and click it.</li>
+      <li>Click <b>Authentication</b> in its left-hand menu.</li>
+      <li>Click <b>+ Add a platform</b> or <b>Add URI</b> next to the existing redirect URIs.</li>
+      <li>Paste the Redirect URL you copied from Copilot Studio.</li>
+      <li>Click <b>Save</b>.</li>
+    </ol>
+    <div class="section-label">Exact clicks — testing it</div>
+    <ol class="click-steps">
+      <li>Back in Copilot Studio, open the <b>Test</b> panel on the right side of the screen (usually opens automatically).</li>
+      <li>Type a question, e.g. <b>How many Domain Controllers do we have and are they healthy?</b></li>
+      <li>If a connection prompt appears, click <b>Open connection manager</b>, click <b>Connect</b>, then <b>Submit</b>, then click <b>Retry</b> on your original question.</li>
+    </ol>
+    <div class="section-label">Exact clicks — publishing so the client's team can use it</div>
+    <ol class="click-steps">
+      <li>Click <b>Publish</b> in the top-right of Copilot Studio.</li>
+      <li>Confirm, and choose where to make it available — a Teams channel, a web page, or inside Microsoft 365 Copilot itself, depending on what the client already uses.</li>
+    </ol>
+    <div class="warn">This entire step depends on the client already having (or being willing to buy) Copilot Studio access — confirm that before quoting this as part of a package, since it's a real, separate licensing cost on top of everything else in BlueBolt.</div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 10 ═══════════════ -->
+<div class="phase" id="s10">
+  <div class="phase-header" style="background:#7B1FA2">
+    <h2>Step 10 — The Agentic AI Advisor, Explained</h2>
+    <p>The difference between "a report" and "an agent," in plain terms.</p>
+  </div>
+  <div class="step">
+    <div class="analogy">The weekly HTML report is like a doctor's automated blood test printout: fixed categories, fixed numbers, the same layout every time. The Agentic AI Advisor is more like the doctor actually reading that printout, deciding it's worth also checking your blood pressure and asking a follow-up question, and then writing you a personal letter about what to do next, in what order, and why. It doesn't just fill in a template — it decides what to look at.</div>
+    <div class="what">Concretely: <code>agentic_advisor.py</code> is given access to the same questions the MCP servers can answer (stale accounts, MFA gaps, privileged groups, DC health) and a copy of this week's already-computed score, then it's told to go investigate and write a plain-English remediation roadmap. It decides on its own which questions to ask, in what order, and how many — the same way a human consultant would look around before writing a findings memo, rather than mechanically filling in a template.</div>
+    <div class="why"><strong>Why this is genuinely different from just asking the chat assistant a question:</strong> Steps 3–9 give you an assistant that answers whatever you happen to ask, when you happen to ask it. The Agentic AI Advisor runs unprompted, decides its own investigation plan, and always produces the same kind of structured deliverable — a summary, a prioritized action list, and a 30/60/90-day roadmap — so it's something you can schedule and hand to a client on a schedule, not something that depends on someone remembering to ask the right questions.</div>
+    <div class="section-label">What the output actually looks like</div>
+    <div class="what">A single HTML file with three sections: a one-paragraph plain-English risk summary, a prioritized action list (ranked by risk-reduction-per-effort, with the reasoning for each ranking spelled out), and a 30/60/90-day roadmap grouping those actions into near-term, mid-term, and longer-term work.</div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 11 ═══════════════ -->
+<div class="phase" id="s11">
+  <div class="phase-header" style="background:#0f6e56">
+    <h2>Step 11 — Setting Up the Agentic AI Advisor</h2>
+    <p>One new credential, one line in a config file.</p>
+  </div>
+  <div class="step">
+    <div class="cred"><div class="cred-title">Credentials required</div>An <b>Anthropic API key</b> — a separate, new credential from everything else in BlueBolt. It authenticates to Anthropic's API (the company that makes Claude), not to AD or Entra ID, and has a small, usage-based cost (typically a few cents to a few dollars per roadmap run, depending on how much investigation the agent does).</div>
+
+    <div class="section-label">Exact clicks — getting an API key</div>
+    <ol class="click-steps">
+      <li>Go to <b>console.anthropic.com</b> in a browser.</li>
+      <li>Sign up or sign in.</li>
+      <li>Click <b>Get API keys</b> or navigate to <b>API Keys</b> in the left-hand menu.</li>
+      <li>Click <b>+ Create Key</b>.</li>
+      <li>Give it a name, e.g. <b>BlueBolt-Agentic-Advisor</b>.</li>
+      <li>Click <b>Create Key</b>.</li>
+      <li><strong>Copy the key value immediately</strong> — like the App Registration secret back in the original deployment guide, it's shown only once.</li>
+      <li>You'll also need to add a small amount of billing credit to the account — click <b>Billing</b> in the left-hand menu, then <b>Add credits</b>, and follow the prompts to add a payment method.</li>
+    </ol>
+
+    <div class="section-label">Exact clicks — adding it to BlueBolt</div>
+    <ol class="click-steps">
+      <li>On the member server, open <code>C:\BlueBolt\config\.env</code> in Notepad (right-click → <b>Open with</b> → <b>Notepad</b>).</li>
+      <li>Find the line <code>ANTHROPIC_API_KEY=</code> near the bottom.</li>
+      <li>Paste your key immediately after the <code>=</code>, with no space — e.g. <code>ANTHROPIC_API_KEY=sk-ant-...</code></li>
+      <li>Click <b>File</b> → <b>Save</b>, then close Notepad.</li>
+    </ol>
+    <div class="tip">If you set this up during the original deployment (Deploy-BlueBolt.ps1 now asks for this key as an optional prompt), you've already done this and can skip straight to Step 12.</div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 12 ═══════════════ -->
+<div class="phase" id="s12">
+  <div class="phase-header" style="background:#E65100">
+    <h2>Step 12 — Running It and Reading the Roadmap</h2>
+    <p>Back to 2 clicks, same as generating the regular report.</p>
+  </div>
+  <div class="step">
+    <ol class="click-steps">
+      <li>Double-click <b>Start-BlueBolt.bat</b> in the BlueBolt-Deploy folder.</li>
+      <li>Type <b>4</b> and press <b>Enter</b> (for "Run the Agentic AI advisor").</li>
+      <li>Watch the console window — you'll see lines like <code>-&gt; calling tool: get_stale_entra_users({'days': 90})</code> scroll past as the agent investigates. This typically takes 30 seconds to two minutes.</li>
+      <li>When it finishes, type <b>5</b> and press <b>Enter</b> (for "Open the latest roadmap") — it opens automatically in your browser.</li>
+    </ol>
+    <div class="why">Seeing the tool calls scroll past isn't just a loading animation — it's a genuine, readable log of exactly what the agent checked before writing anything, which is worth glancing at if you ever want to explain to a client (or to yourself) why the roadmap prioritized what it did.</div>
+    <div class="deliverables">
+      <span class="del-item">✓ Roadmap generated at reports\Roadmap\latest.html</span>
+      <span class="del-item">✓ Investigation log visible in the console</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 13 ═══════════════ -->
+<div class="phase" id="s13">
+  <div class="phase-header" style="background:#000048">
+    <h2>Step 13 — Which Option Should You Actually Set Up?</h2>
+    <p>Not every client needs everything in this guide — here's how to decide.</p>
+  </div>
+  <div class="step">
+    <table class="credtable">
+      <tr><th>If the client wants...</th><th>Set up...</th><th>Extra cost/complexity beyond the base package</th></tr>
+      <tr><td>Just the weekly report, nothing conversational</td><td>Nothing in this guide — the base HTML report already covers this</td><td>None</td></tr>
+      <tr><td>To be able to ask follow-up questions, occasionally, themselves</td><td>Steps 1–5 (Claude Desktop)</td><td>None beyond a Claude account they likely already have</td></tr>
+      <tr><td>A written, prioritized remediation plan, not just a score</td><td>Steps 10–12 (Agentic AI Advisor)</td><td>A small, usage-based Anthropic API cost</td></tr>
+      <tr><td>To ask questions inside ChatGPT specifically, because that's what their team already uses</td><td>Steps 6–8</td><td>Cloud hosting cost (Step 7) + a qualifying ChatGPT plan</td></tr>
+      <tr><td>To ask questions inside Microsoft Copilot specifically</td><td>Steps 6–7, 9</td><td>Cloud hosting cost (Step 7) + a Copilot Studio licence — confirm the client already has one before quoting this</td></tr>
+    </table>
+    <div class="benefit"><strong>The honest recommendation for most new engagements:</strong> start with just the HTML report plus Claude Desktop (Steps 1–5) and the Agentic AI Advisor (Steps 10–12). Both are low-cost, low-complexity, and cover the two things clients actually ask for most — "let me ask it questions" and "tell me what to fix first." Only build out ChatGPT or Copilot integration (Steps 6–9) if a specific client explicitly needs it and already has the underlying licensing — leading with those adds real cost and setup time for a capability most clients won't end up using.</div>
+  </div>
+</div>
+
+<!-- ═══════════════ STEP 14 ═══════════════ -->
+<div class="phase" id="s14">
+  <div class="phase-header" style="background:#444441">
+    <h2>Step 14 — Complete Credentials Summary</h2>
+    <p>Every credential introduced in this guide, layered on top of the original deployment guide's table.</p>
+  </div>
+  <div class="step">
+    <table class="credtable">
+      <tr><th>Credential</th><th>Used for</th><th>New cost/complexity</th></tr>
+      <tr><td>Existing AD service account &amp; App Registration secret</td><td>Both MCP servers — reused, nothing new to create</td><td>None</td></tr>
+      <tr><td>Anthropic API key</td><td>The Agentic AI Advisor only</td><td>Small, usage-based cost</td></tr>
+      <tr><td>Azure subscription (Contributor rights)</td><td>Hosting the remote MCP server for ChatGPT/Copilot only</td><td>Small monthly hosting cost</td></tr>
+      <tr><td>Client's Microsoft sign-in (via Easy Auth)</td><td>Protecting the remote MCP server from anonymous access</td><td>None extra — included in Azure hosting</td></tr>
+      <tr><td>Copilot Studio licence</td><td>Copilot integration only</td><td>Separate Microsoft licence — confirm before promising this</td></tr>
+      <tr><td>ChatGPT Plus/Pro/Business/Enterprise/Education plan</td><td>ChatGPT integration only</td><td>Whatever plan the client already has, or a new one</td></tr>
+    </table>
+  </div>
+</div>
+
+<div style="background:#000048;color:white;padding:20px 24px;border-radius:8px;margin-top:8px;text-align:center">
+  <div style="font-size:18px;font-weight:bold;margin-bottom:6px">BlueBolt AI Assistant &amp; Agentic AI — Complete Setup Guide</div>
+  <div style="font-size:13px;opacity:0.85">14 steps &nbsp;|&nbsp; Claude Desktop: minutes, no extra cost &nbsp;|&nbsp; ChatGPT/Copilot: real hosting + licensing, worth confirming demand first</div>
+</div>
+
+</div>
+</body>
+</html>

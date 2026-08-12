@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+
+    "bluebolt-onprem-ad": {
+      "command": "python",
+      "args": ["<INSTALL_ROOT>\\mcp\\ad_mcp_server.py"]
+    },
+
+    "bluebolt-entra-id": {
+      "command": "python",
+      "args": ["<INSTALL_ROOT>\\mcp\\entra_mcp_server.py"]
+    }
+
+  }
+}

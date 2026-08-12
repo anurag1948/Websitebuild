@@ -1,0 +1,8 @@
+ldap3
+msgraph-sdk
+azure-identity
+pandas
+requests
+python-dotenv
+fastmcp
+anthropic
